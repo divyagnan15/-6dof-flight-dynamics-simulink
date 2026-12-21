@@ -4,7 +4,7 @@
 
 A full-envelope, six-degree-of-freedom (6-DOF) nonlinear simulation of a fixed-wing aircraft, built in MATLAB and Simulink. The model trims the aircraft for steady flight, linearises it about that trim point, and extracts the longitudinal and lateral-directional dynamic modes that define its handling qualities. Nonlinear doublet simulations then confirm the modes in the time domain.
 
-![Top-level Simulink model](results/figures/Dynamics_simulink_model.png)
+![Top-level Simulink model](Dynamics_simulink_model.png)
 
 ## Highlights
 
@@ -17,24 +17,28 @@ A full-envelope, six-degree-of-freedom (6-DOF) nonlinear simulation of a fixed-w
 ## Repository structure
 
 ```
-model/
-  ACFT.slx               Top-level aircraft model
-  Aerodynamic.slx        Aerodynamic force and moment build-up (library)
-  Atmospheric.slx        Atmosphere, air data, alpha and beta (library)
-  Propulsion.slx         Thrust model with thrust-line and CG offsets (library)
-  EqM.slx                6-DOF equations of motion (library)
-  initACFT_high.m        Aircraft data set used for the high-speed case
-  initACFT_low.m         Aircraft data set used for the low-speed case
-  trim_input.m           Trim condition and operating-point search
-  Dyn_Modes.m            Linearisation and dynamic mode analysis
-  sim_elev.m             Elevator doublet simulation and plots
-  sim_rud1.m             Rudder doublet simulation and plots
-  matching/              Flight-test matching scripts and data (see READ_ME.txt)
-results/
-  figures/               Subsystem diagrams, mode table and time responses (PNG)
-  matlab_figures/        Original MATLAB .fig files of the doublet responses
-```
+Simulink models
+  ACFT.slx                  Top-level aircraft model
+  Aerodynamic.slx           Aerodynamic force and moment build-up (library)
+  Atmospheric.slx           Atmosphere, air data, alpha and beta (library)
+  Propulsion.slx            Thrust model with thrust-line and CG offsets (library)
+  EqM.slx                   6-DOF equations of motion (library)
 
+MATLAB scripts
+  initACFT_high.m           Aircraft data set used for the high-speed case
+  initACFT_low.m            Aircraft data set used for the low-speed case
+  trim_input.m              Trim condition and operating-point search
+  Dyn_Modes.m               Linearisation and dynamic mode analysis
+  sim_elev.m                Elevator doublet simulation and plots
+  sim_rud1.m                Rudder doublet simulation and plots
+
+Flight-test matching (see READ_ME.txt)
+  lat_matching2.m, minim.m, minim2.m, ft_data2.xlsx, Long_ft_data.xlsx
+
+Results
+  *.png                     Subsystem diagrams, mode table and time responses
+  *.fig                     Original MATLAB figures of the doublet responses
+```
 ## Requirements
 
 - MATLAB and Simulink (the model was last saved in **R2024b**)
@@ -42,7 +46,7 @@ results/
 
 ## How to run
 
-Open MATLAB in the `model` folder, then run the scripts in this order:
+Download or clone the repository, open MATLAB in that folder, then run the scripts in this order:
 
 1. `initACFT_high` (or `initACFT_low`) to load the aircraft data into the workspace.
 2. Edit the **INPUT DATA** block at the top of `trim_input.m` (mass, CG, altitude, KCAS, flight path angle, bank angle, throttle), then run `trim_input`. It returns the trimmed operating point `opreport`.
@@ -59,12 +63,12 @@ Open MATLAB in the `model` folder, then run the scripts in this order:
 | Equations of Motion | Sums all forces and moments and integrates body velocities, body rates, Euler angles and position using the full inertia tensor; also outputs load factors, flight path angle and ground track |
 
 <p float="left">
-  <img src="results/figures/Atmosphere_subsystem.png" width="49%" />
-  <img src="results/figures/Aerodynamic_subsystem.png" width="49%" />
+  <img src="Atmosphere_subsystem.png" width="49%" />
+  <img src="Aerodynamic_subsystem.png" width="49%" />
 </p>
 <p float="left">
-  <img src="results/figures/Propulsion_subsystem.png" width="49%" />
-  <img src="results/figures/EqM_subsystem.png" width="49%" />
+  <img src="Propulsion_subsystem.png" width="49%" />
+  <img src="EqM_subsystem.png" width="49%" />
 </p>
 
 ## Aircraft data
@@ -81,7 +85,7 @@ Open MATLAB in the `model` folder, then run the scripts in this order:
 
 ### Dynamic modes (high-speed trim: 250 KCAS, 25,000 ft)
 
-![Dynamic modes](results/figures/Dynamic_modes.png)
+![Dynamic modes](Dynamic_modes.png)
 
 | Mode | Frequency (rad/s) | Damping ratio | Comment |
 | --- | --- | --- | --- |
@@ -93,13 +97,13 @@ Open MATLAB in the `model` folder, then run the scripts in this order:
 
 ### Elevator doublet at low speed (~150 KCAS, 20,000 ft)
 
-![Low-speed elevator doublet](results/figures/Low_speed_elevator_sim.png)
+![Low-speed elevator doublet](Low_speed_elevator_sim.png)
 
 The short period is excited sharply (α swings by about 12°, pitch rate by about ±10°/s, load factor peaks near 1.7 g) and settles within about 5 s. A lightly damped phugoid remains: about ±3.5 kt and ±80 ft with a period of roughly 50 s.
 
 ### Rudder doublet at high speed (250 KCAS, 25,000 ft)
 
-![High-speed rudder doublet](results/figures/Hi_speed_rud_sim.png)
+![High-speed rudder doublet](Hi_speed_rud_sim.png)
 
 Sideslip, yaw rate and roll rate oscillate together with a period of about 3 s, matching the predicted Dutch roll frequency, and die out in about 15 s. The rudder also produces about 5° of bank through dihedral effect. Bank angle stays near zero over 100 s, consistent with a slow spiral mode.
 
